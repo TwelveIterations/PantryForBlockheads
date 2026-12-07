@@ -40,12 +40,12 @@ public final class ArtisanPressAnimation {
     }
 
     private static float easeInCubic(float value) {
-        final float clamped = Mth.clamp(value, 0f, 1f);
+        final float clamped = Math.clamp(value, 0f, 1f);
         return clamped * clamped * clamped;
     }
 
     private static float easeOutSine(float value) {
-        return Mth.sin(Mth.clamp(value, 0f, 1f) * Mth.HALF_PI);
+        return Mth.sin(Math.clamp(value, 0f, 1f) * Mth.HALF_PI);
     }
 
     public record AnimationState(boolean active, float anvilOffset, float chainRotation, boolean impactPhase) {

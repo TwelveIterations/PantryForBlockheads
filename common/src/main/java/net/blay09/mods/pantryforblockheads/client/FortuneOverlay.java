@@ -3,7 +3,7 @@ package net.blay09.mods.pantryforblockheads.client;
 import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -41,7 +41,7 @@ public class FortuneOverlay {
         final int x = window.getGuiScaledWidth() / 2 - TEXTURE_WIDTH / 2;
         final int y = Math.max(24, window.getGuiScaledHeight() / 5);
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, TEXTURE_WIDTH, TEXTURE_HEIGHT, TEXTURE_WIDTH, TEXTURE_HEIGHT);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, TEXTURE_WIDTH, TEXTURE_HEIGHT, TEXTURE_WIDTH, TEXTURE_HEIGHT);
 
         final var lines = font.split(message, MAX_TEXT_WIDTH);
         int textY = y + TEXTURE_HEIGHT / 2 - (lines.size() * font.lineHeight / 2) - font.lineHeight + 2;

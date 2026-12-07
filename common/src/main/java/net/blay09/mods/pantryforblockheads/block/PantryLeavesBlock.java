@@ -14,11 +14,13 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
+import java.util.Optional;
+
 public class PantryLeavesBlock extends UntintedParticleLeavesBlock {
     private static final IntegerProperty AGE = BlockStateProperties.AGE_3;
 
     public PantryLeavesBlock(float leafParticleChance, Properties properties) {
-        super(leafParticleChance, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, 0xff48b518), AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
+        super(leafParticleChance, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, 0xff48b518), Optional.empty(), properties);
     }
 
     @Override

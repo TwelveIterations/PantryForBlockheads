@@ -12,7 +12,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -35,17 +35,17 @@ public class ModBlocks {
                 .withDefaultItem()
                 .asDeferredBlock();
         bushes = blocks.registerDiscriminated(BushType.values(), BushType::bushName, PantryBushBlock::new, it -> it
-                        .mapColor(MapColor.PLANT).randomTicks().noCollision().sound(SoundType.SWEET_BERRY_BUSH).pushReaction(PushReaction.POPPED))
+                        .mapColor(MapColor.PLANT).randomTicks().noCollision().sound(BlockSoundSets.SWEET_BERRY_BUSH).pushReaction(PushReaction.POPPED))
                 .withItems(Enum::toString, BlockItem::new, (type, properties) -> properties.useItemDescriptionPrefix().food(type.foodProperties()))
                 .asDiscriminatedBlocks();
         crops = blocks.registerDiscriminated(CropType.values(), CropType::plural, PantryCropBlock::new, it -> it
-                        .mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.POPPED))
+                        .mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(BlockSoundSets.CROP).pushReaction(PushReaction.POPPED))
                 .withItems(DiscriminatedItems.suffixWith("seeds"), BlockItem::new, (_, properties) -> properties
                         .useItemDescriptionPrefix()
                         .compostable(ContextIntProviders.COMPOSTABLE_LOW))
                 .asDiscriminatedBlocks();
         saplings = blocks.registerDiscriminated(TreeType.values(), DiscriminatedBlocks.suffixWith("sapling"), PantrySaplingBlock::new, it -> it
-                        .mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.POPPED))
+                        .mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED))
                 .withDefaultItems(properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW))
                 .asDiscriminatedBlocks();
         pottedSaplings = blocks.registerDiscriminated(TreeType.values(), it -> "potted_" + it + "_sapling", (type, properties) -> new PantryFlowerPotBlock(saplings.get(type).asBlock(), properties), it -> it
@@ -56,7 +56,7 @@ public class ModBlocks {
                         .mapColor(MapColor.PLANT)
                         .strength(0.2f)
                         .randomTicks()
-                        .sound(SoundType.GRASS)
+                        .sound(BlockSoundSets.GRASS)
                         .noOcclusion()
                         .isValidSpawn(this::ocelotOrParrot)
                         .isSuffocating(this::never)

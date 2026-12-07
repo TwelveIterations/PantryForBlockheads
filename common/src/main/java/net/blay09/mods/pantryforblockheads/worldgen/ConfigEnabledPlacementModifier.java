@@ -8,6 +8,7 @@ import net.blay09.mods.balm.platform.config.schema.ConfiguredBoolean;
 import net.blay09.mods.pantryforblockheads.PantryForBlockheads;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.InclusiveRange;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
@@ -37,6 +38,11 @@ public class ConfigEnabledPlacementModifier implements PlacementModifier {
         if (isEnabled()) {
             output.accept(pos);
         }
+    }
+
+    @Override
+    public InclusiveRange<Integer> modifyXzDomain(InclusiveRange<Integer> inclusiveRange) {
+        return inclusiveRange;
     }
 
     @Override

@@ -2,8 +2,8 @@ package net.blay09.mods.pantryforblockheads.client.screen;
 
 import net.blay09.mods.pantryforblockheads.menu.ArtisanPressMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -19,14 +19,14 @@ public class ArtisanPressScreen extends AbstractContainerScreen<ArtisanPressMenu
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos, topPos, 0f, 0f, imageWidth, imageHeight, 256, 256);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos, 0f, 0f, imageWidth, imageHeight, 256, 256);
 
         final int progressHeight = menu.getScaledProgress(28);
         if (progressHeight > 0) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, PROGRESS_SPRITE, 9, 28, 0, 0, leftPos + 68, topPos + 20, 9, progressHeight);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, PROGRESS_SPRITE, 9, 28, 0, 0, leftPos + 97, topPos + 20, 9, progressHeight);
+            graphics.blitSprite(GuiPipeline.TEXTURED, PROGRESS_SPRITE, 9, 28, 0, 0, leftPos + 68, topPos + 20, 9, progressHeight);
+            graphics.blitSprite(GuiPipeline.TEXTURED, PROGRESS_SPRITE, 9, 28, 0, 0, leftPos + 97, topPos + 20, 9, progressHeight);
         }
     }
 }

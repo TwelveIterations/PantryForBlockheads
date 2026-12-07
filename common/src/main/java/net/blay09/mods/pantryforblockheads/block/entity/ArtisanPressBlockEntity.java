@@ -7,8 +7,7 @@ import net.blay09.mods.pantryforblockheads.menu.ArtisanPressMenu;
 import net.blay09.mods.pantryforblockheads.recipe.ArtisanPressRecipe;
 import net.blay09.mods.pantryforblockheads.recipe.ModRecipes;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -168,7 +167,7 @@ public class ArtisanPressBlockEntity extends BlockEntity implements BalmMenuProv
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return BalmBlockEntityUtils.createUpdateTag(registries, this::saveAdditional);
     }
 

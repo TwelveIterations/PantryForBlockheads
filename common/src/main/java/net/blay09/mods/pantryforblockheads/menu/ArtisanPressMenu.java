@@ -33,7 +33,7 @@ public class ArtisanPressMenu extends AbstractContainerMenu {
         this.access = containerLevelAccess;
         container.startOpen(inventory.player);
 
-        addSlot(new Slot(container, 0, 79, 21));
+        addSlot(new Slot(container, 0, 79, 21, Slot.Section.INPUT));
         addSlot(new ArtisanPressResultSlot(container, 1, 63, 50));
         addSlot(new ArtisanPressResultSlot(container, 2, 95, 50));
         addStandardInventorySlots(inventory, 8, 84);
@@ -68,7 +68,7 @@ public class ArtisanPressMenu extends AbstractContainerMenu {
 
     private static class ArtisanPressResultSlot extends Slot {
         private ArtisanPressResultSlot(Container container, int slot, int x, int y) {
-            super(container, slot, x, y);
+            super(container, slot, x, y, Section.RESULT);
         }
 
         @Override
